@@ -6,7 +6,7 @@ A responsive weather dashboard that provides real-time weather information and a
 
 ## 🌐 Live Demo
 
-> GitHub Pages link will be added after deployment.
+🔗 **Live Website:** https://vaishnavichawan07.github.io/weather-dashboard/
 
 ---
 
