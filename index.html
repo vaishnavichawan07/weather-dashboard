@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body>
+    <div id="loader" class="loader hidden">
+    <div class="spinner"></div>
+</div>
+
+    <div class="app">
+
+        <!-- HEADER -->
+        <header>
+            <h1>Weather Dashboard</h1>
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="city"
+                    placeholder="Search any city..."
+                >
+
+                <button id="searchBtn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- MAIN CONTENT -->
+        <main>
+
+            <!-- LEFT SIDE -->
+                 <div class="left-section">
+
+        <h2 class="section-title">Today's Weather</h2>
+
+
+            <section class="current-weather">
+
+                <div class="weather-icon">
+
+                    <!-- Weather icon comes here -->
+
+                </div>
+
+                <h2 id="temperature">--°C</h2>
+
+                <h3 id="cityName">
+
+                    Search a city
+
+                </h3>
+
+                <p id="description">
+
+                    Weather Description
+
+                </p>
+
+                <div class="date">
+
+                    <span id="day">Monday</span>
+
+                    <span id="todayDate">
+
+                        21 July 2026
+
+                    </span>
+
+                </div>
+
+            </section>
+                 </div>
+
+
+
+            <!-- RIGHT SIDE -->
+  <section class="weather-details">
+
+    <div class="detail-card">
+        <div class="detail-title">
+            <i class="fa-solid fa-temperature-half"></i>
+            <span>Feels Like</span>
+        </div>
+        <h3 id="feelsLike">--°C</h3>
+    </div>
+
+    <div class="detail-card">
+        <div class="detail-title">
+            <i class="fa-solid fa-droplet"></i>
+            <span>Humidity</span>
+        </div>
+        <h3 id="humidity">--%</h3>
+    </div>
+
+    <div class="detail-card">
+        <div class="detail-title">
+            <i class="fa-solid fa-wind"></i>
+            <span>Wind</span>
+        </div>
+        <h3 id="wind">-- km/h</h3>
+    </div>
+
+    <div class="detail-card">
+        <div class="detail-title">
+            <i class="fa-solid fa-gauge-high"></i>
+            <span>Pressure</span>
+        </div>
+        <h3 id="pressure">----</h3>
+    </div>
+
+    <div class="detail-card">
+        <div class="detail-title">
+            <i class="fa-solid fa-eye"></i>
+            <span>Visibility</span>
+        </div>
+        <h3 id="visibility">----</h3>
+    </div>
+
+    <div class="detail-card">
+        <div class="detail-title">
+            <i class="fa-solid fa-sun"></i>
+            <span>Sunrise</span>
+        </div>
+        <h3 id="sunrise">--:--</h3>
+    </div>
+
+</section>
+
+        </main>
+
+
+
+        <!-- FORECAST -->
+
+        <section class="forecast">
+
+    <h2 class="forecast-title">5-Day Forecast</h2>
+
+    <div class="forecast-container" id="forecastContainer">
+
+    </div>
+
+</section>
+
+    </div>
+    <div id="errorMessage" class="error-message hidden">
+    ❌ City not found. Please enter a valid city name.
+</div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
