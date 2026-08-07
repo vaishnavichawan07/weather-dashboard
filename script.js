@@ -1,29 +1,17 @@
-// ==========================
-// OpenWeather API
-// ==========================
-
-const apiKey = "211b39d1da9903d63dd1d54e21e2de81";
+const apiKey = "f8cf82249b878a07352e0cc671d8e83d";
 const BASE_URL = "https://api.openweathermap.org/data/2.5/weather";
 const FORECAST_URL = "https://api.openweathermap.org/data/2.5/forecast";
-
-// ==========================
-// HTML Elements
-// ==========================
-
 const cityInput = document.getElementById("city");
 const searchBtn = document.getElementById("searchBtn");
-
 const temperature = document.getElementById("temperature");
 const cityName = document.getElementById("cityName");
 const description = document.getElementById("description");
-
 const feelsLike = document.getElementById("feelsLike");
 const humidity = document.getElementById("humidity");
 const wind = document.getElementById("wind");
 const pressure = document.getElementById("pressure");
 const visibility = document.getElementById("visibility");
 const sunrise = document.getElementById("sunrise");
-
 const day = document.getElementById("day");
 const todayDate = document.getElementById("todayDate");
 const weatherIcon = document.querySelector(".weather-icon");
@@ -32,9 +20,6 @@ const forecastContainer = document.getElementById("forecastContainer");
 const loader = document.getElementById("loader");
 const errorMessage = document.getElementById("errorMessage");
 
-// ==========================
-// Current Date
-// ==========================
 
 const now = new Date();
 
@@ -48,9 +33,7 @@ todayDate.textContent = now.toLocaleDateString("en-US", {
     year: "numeric"
 });
 
-// ==========================
-// Current Weather
-// ==========================
+
 
 async function getWeather(city) {
 
@@ -92,14 +75,13 @@ async function getWeather(city) {
         humidity.textContent =
             `${data.main.humidity}%`;
 
-        wind.textContent =
-            `${data.wind.speed} km/h`;
+        wind.textContent = `${(data.wind.speed * 3.6).toFixed(1)} km/h`;
 
         pressure.textContent =
             `${data.main.pressure} hPa`;
 
         visibility.textContent =
-            `${data.visibility / 1000} km`;
+            `${(data.visibility / 1000).toFixed(1)} km`;
 
         // Sunrise
         const sunriseTime =
@@ -119,11 +101,11 @@ async function getWeather(city) {
                 src="https://openweathermap.org/img/wn/${icon}@4x.png"
                 alt="Weather Icon">
         `;
-        // Change Background
         changeBackground(data.weather[0].main);
-        // Load Forecast
-        getForecast(city);
-        loader.classList.add("hidden");
+
+        await getForecast(city);
+
+        loader.classList.add("hidden");;
     }
 
     catch (error) {
@@ -142,9 +124,7 @@ async function getWeather(city) {
 
 }
 
-// ==========================
-// Forecast API
-// ==========================
+
 
 async function getForecast(city) {
 
@@ -175,9 +155,7 @@ async function getForecast(city) {
 
 }
 
-// ==========================
-// Display Forecast
-// ==========================
+
 
 function displayForecast(list) {
 
@@ -279,9 +257,6 @@ function changeBackground(weather) {
 
 }
 
-// ==========================
-// Search Button
-// ==========================
 
 searchBtn.addEventListener("click", () => {
 
@@ -295,23 +270,18 @@ searchBtn.addEventListener("click", () => {
 
 });
 
-// ==========================
-// Enter Key
-// ==========================
 
 cityInput.addEventListener("keydown", (e) => {
-
     if (e.key === "Enter") {
+        const city = cityInput.value.trim();
 
-        getWeather(cityInput.value.trim());
-
+        if (city) {
+            getWeather(city);
+        }
     }
-
 });
 
-// ==========================
-// Default City
-// ==========================
+
 function getCurrentLocation() {
 
     if (!navigator.geolocation) {
@@ -341,6 +311,15 @@ function getCurrentLocation() {
         }
 
     }, () => {
+
+        errorMessage.textContent =
+            "Location access denied. Showing weather for Belagavi.";
+
+        errorMessage.classList.remove("hidden");
+
+        setTimeout(() => {
+            errorMessage.classList.add("hidden");
+        }, 3000);
 
         getWeather("Belagavi");
 
